@@ -29,7 +29,8 @@ class Movie {
       overview: map['overview'] ?? '',
       releaseDate: map['release_date'] ?? '',
       voteAverage: map['vote_average']?.toDouble() ?? 0.0,
-      genreIds: List<int>.from(map['genre_ids']),
+      // Null-safe: movie_credits API may omit genre_ids on some entries
+      genreIds: List<int>.from(map['genre_ids'] ?? []),
     );
   }
 

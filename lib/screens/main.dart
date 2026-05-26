@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:movies/controllers/bottom_navigator_controller.dart';
+import 'package:movies/controllers/movies_controller.dart';
 
 class Main extends StatelessWidget {
   Main({super.key});
   final BottomNavigatorController controller = Get.put(BottomNavigatorController());
+  final MoviesController moviesController = Get.put(MoviesController());
   @override
   Widget build(BuildContext context) {
     return Obx(
@@ -39,6 +41,7 @@ class Main extends StatelessWidget {
               unselectedItemColor: const Color(0xFF67686D),
               selectedFontSize: 12,
               unselectedFontSize: 12,
+              // La app es de actores: Home, Search y Favorites (todos de actores)
               items: [
                 BottomNavigationBarItem(
                   icon: Container(
@@ -53,7 +56,7 @@ class Main extends StatelessWidget {
                           : const Color(0xFF67686D),
                     ),
                   ),
-                  label: 'Home',
+                  label: 'Actors',
                 ),
                 BottomNavigationBarItem(
                   icon: Container(
@@ -69,23 +72,21 @@ class Main extends StatelessWidget {
                     ),
                   ),
                   label: 'Search',
-                  tooltip: 'Search Movies',
+                  tooltip: 'Search Actors',
                 ),
                 BottomNavigationBarItem(
                   icon: Container(
                     margin: const EdgeInsets.only(bottom: 6),
-                    child: SvgPicture.asset(
-                      'assets/Save.svg',
-                      height: 21,
-                      width: 21,
-                      // ignore: deprecated_member_use
+                    child: Icon(
+                      Icons.favorite_border,
+                      size: 21,
                       color: controller.index.value == 2
                           ? const Color(0xFF0296E5)
                           : const Color(0xFF67686D),
                     ),
                   ),
-                  label: 'Watch list',
-                  tooltip: 'Your WatchList',
+                  label: 'Favorites',
+                  tooltip: 'Your Favorite Actors',
                 ),
               ],
             ),
